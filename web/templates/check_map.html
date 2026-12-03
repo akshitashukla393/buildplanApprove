@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}Map Analysis - Map Analysis System{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-search"></i> Map Analysis Results</h4>
+            </div>
+            <div class="card-body">
+                {% if analysis_completed %}
+                    <div class="alert alert-{% if status == 'approved' %}success{% elif status == 'error' %}danger{% else %}warning{% endif %}">
+                        <h5 class="mb-0">
+                            <i class="fas fa-{% if status == 'approved' %}check-circle{% elif status == 'error' %}exclamation-triangle{% else %}times-circle{% endif %}"></i>
+                            Analysis Status: {{ status.upper() }}
+                        </h5>
+                        {% if status == 'error' %}
+                            <p class="mt-2 mb-0"><small>There was an error during analysis. Please try uploading again or contact support if the problem persists.</small></p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <h6>Uploaded Map:</h6>
+                            <img src="{{ url_for('map_image', map_id=map_id) }}" 
+                                 class="img-fluid border rounded mb-3" 
+                                 alt="Uploaded Map" style="max-height: 400px;">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <a href="{{ url_for('view_report', map_id=map_id) }}" class="btn btn-primary">
+                            <i class="fas fa-file-alt"></i> View Detailed Report
+                        </a>
+                        <a href="{{ url_for('upload_map') }}" class="btn btn-secondary">
+                            <i class="fas fa-upload"></i> Analyze Another Map
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h5 class="mt-3">Analysis in Progress...</h5>
+                        <p>Please wait while we analyze your map for compliance.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">Analysis Information</h6>
+            </div>
+            <div class="card-body">
+                <h6>What We Check:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Building height compliance</li>
+                    <li><i class="fas fa-check text-success"></i> Setback requirements</li>
+                    <li><i class="fas fa-check text-success"></i> Floor area ratio</li>
+                    <li><i class="fas fa-check text-success"></i> Parking requirements</li>
+                    <li><i class="fas fa-check text-success"></i> Fire safety compliance</li>
+                    <li><i class="fas fa-check text-success"></i> Structural integrity</li>
+                    <li><i class="fas fa-check text-success"></i> Zoning compliance</li>
+                </ul>
+                
+                <hr>
+                
+                <h6>Need Help?</h6>
+                <p class="small text-muted">
+                    If you have questions about the analysis results, 
+                    please contact our support team.
+                </p>
+                <a href="#" class="btn btn-outline-primary btn-sm">Contact Support</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
